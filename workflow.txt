@@ -1,0 +1,50 @@
+ to run: smoke check
+
+  - .\.venv\Scripts\python.exe -c "from src.config import settings; from src.schemas import BoundingBox, ExportBundle, RevisionBriefRow; from src.graph.state import create_initial_state; bb = BoundingBox.from_1000_scale(100, 200, 300, 400); st = create_initial_state('test-1', 'pack.pdf', 'Move to 600g'); print('OK:', settings.vision_model, bb.model_dump(), st['phase'])"
+
+test 2 : - 
+
+     .\.venv\Scripts\python.exe -c "from pathlib import Path; from src.ingestion.email_parser import parse_email_intents; res = parse_email_intents(Path('data/sample_inputs/product_email.txt').read_text(encoding='utf-8')); print(res.model_dump_json(indent=2))"
+
+
+test 3 :-  
+
+.\.venv\Scripts\python.exe -c "from src.ingestion.artwork_parser import parse_artwork, save_inventory_cache; inv = parse_artwork('data/sample_inputs/berry_crunch.pdf', run_id='smoke'); save_inventory_cache(inv); print('Extracted elements:', len(inv.elements), '| Net g:', inv.net_weight_g, '| Serving g:', inv.serving_size_g)"
+
+test 4 :- 
+   .\.venv\Scripts\python.exe scripts/run_cli_smoke.py --mock-ingest --auto
+
+
+test 5 :- 
+     .\.venv\Scripts\python.exe scripts/run_cli_smoke.py
+
+test 6 :- 
+ .\.venv\Scripts\python.exe -m pytest -v tests/test_cpg_rules.py
+
+test 7 :
+ .\.venv\Scripts\python.exe scripts/run_cli_smoke.py --mock-ingest --auto
+
+test 8 : -
+   .\.venv\Scripts\python.exe -m pytest -v
+
+
+test 9 
+  .\.venv\Scripts\python.exe -m pytest -v   
+
+
+test 10 
+  .\.venv\Scripts\python.exe -m pytest -v  
+
+test 11 
+  .\.venv\Scripts\streamlit.exe run app/streamlit_app.py  
+
+test for check all 5 apps at once  
+  Get-ChildItem app -Recurse -Filter *.py | Select-Object Name, Length  
+
+
+for running stremlit 
+   .\.venv\Scripts\python.exe -c "from app.components.artwork_viewer import render_artwork_viewer; from app.components.qa_panel import render_qa_panel; from app.components.review_table import render_review_table; from app.components.locked_panel import render_locked_panel; print('All 4 UI components OK')"
+.\.venv\Scripts\streamlit.exe run app/streamlit_app.py  
+
+
+Run all 27 test  :-  .\.venv\Scripts\python.exe -m pytest -v

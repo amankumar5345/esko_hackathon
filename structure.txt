@@ -1,0 +1,59 @@
+packaging-brief-assistant/
+├── .env                          # API keys (gitignored)
+├── .env.example                  # Template of required env vars for teammates
+├── .gitignore                    # Ignores .env, __pycache__, *.sqlite, outputs/
+├── requirements.txt              # Pinned packages for reproducible setup
+├── README.md                     # Architecture overview & run instructions
+│
+├── data/
+│   ├── sample_inputs/            # Berry Crunch artwork (PDF/PNG) + product email (.txt)
+│   ├── stress_tests/             # 1-2 synthetic emails with deliberate conflicts
+│   └── ground_truth.md           # Your manual audit answer key for the pack
+│
+├── storage/
+│   ├── brief_state.sqlite        # LangGraph SqliteSaver checkpoints (auto-created)
+│   ├── crops/                    # Cropped PNG thumbnails keyed by element_id
+│   └── exports/                  # Generated Markdown, CSV, and PDF agency briefs
+│
+├── src/
+│   ├── __init__.py
+│   ├── config.py                 # Env loading, model names, paths, feature flags
+│   ├── schemas.py                # All Pydantic v2 data contracts
+│   ├── prompts.py                # Versioned system prompts (vision, email, synthesis)
+│   │
+│   ├── ingestion/
+│   │   ├── __init__.py
+│   │   ├── artwork_parser.py     # PyMuPDF text/bbox extraction + Vision LLM pass
+│   │   ├── cropper.py            # Pillow cropping of normalized bounding boxes
+│   │   └── email_parser.py       # Atomic email change extraction + line provenance
+│   │
+│   ├── engine/
+│   │   ├── __init__.py
+│   │   ├── aligner.py            # Cross-modal matching + conflict detection
+│   │   └── cpg_rules.py          # Deterministic CPG ripple rules (CPG_01 to CPG_08)
+│   │
+│   ├── graph/
+│   │   ├── __init__.py
+│   │   ├── state.py              # BriefGraphState TypedDict definition
+│   │   ├── nodes.py              # All 6 LangGraph node functions + 2 interrupt gates
+│   │   └── workflow.py           # StateGraph wiring, conditional edges, SqliteSaver
+│   │
+│   └── export/
+│       ├── __init__.py
+│       └── brief_exporter.py     # Renders 6-col table + Do-Not-Change to MD/CSV/PDF
+│
+├── app/
+│   ├── streamlit_app.py          # Main entry point & LangGraph thread_id session bridge
+│   └── components/
+│       ├── artwork_viewer.py     # Original artwork preview + extracted inventory inspector
+│       ├── qa_panel.py           # Grouped follow-up Q&A cards (Interrupt 1)
+│       ├── review_table.py       # 6-col HITL table with crops & Accept/Edit/Reject (Interrupt 2)
+│       └── locked_panel.py       # Grounded "Do Not Change" manifest viewer
+│
+├── scripts/
+│   └── run_cli_smoke.py          # Headless end-to-end graph runner for fast terminal testing
+│
+└── tests/
+    ├── test_ingestion.py         # Verifies exact fine-print extraction against ground_truth.md
+    ├── test_cpg_rules.py         # Unit tests for servings math, GTIN hold, vegan/honey rules
+    └── test_graph_hitl.py        # Verifies Interrupt 1, Interrupt 2, and Reject-to-Lock sync

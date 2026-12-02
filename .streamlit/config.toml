@@ -1,0 +1,29 @@
+# Streamlit runtime configuration for the Revision Brief workspace.
+# Visual design (dark/light tokens) lives in app/ui/theme.py; this base theme keeps
+# native widget internals consistent with the dark default.
+
+[client]
+# Never show Python stack traces to end users; errors are logged server-side.
+showErrorDetails = "none"
+toolbarMode = "viewer"
+showSidebarNavigation = false
+
+[server]
+maxUploadSize = 25
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#6366F1"
+backgroundColor = "#09090B"
+secondaryBackgroundColor = "#18181B"
+textColor = "#FAFAFA"
+borderColor = "#27272A"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseRadius = "8px"
+showWidgetBorder = true
