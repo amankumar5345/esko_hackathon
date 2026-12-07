@@ -159,6 +159,11 @@ Offline mode never contacts an AI provider. The graph nodes refuse to call one e
 
 The suite has 70 tests: the original 27, 32 regression and service tests, and 11 UI-logic tests, including a headless `AppTest` run of the offline demo through both interrupts. All of them run offline.
 
+---
+
+## Contributors
+
+- [Shivam](https://github.com/Shivam6035)
 ## Deploy (Streamlit Community Cloud or any container)
 
 - Entry point: `app/streamlit_app.py`. Runtime config: `.streamlit/config.toml`. It hides stack traces from users (`showErrorDetails = "none"`), caps uploads at 25 MB and disables usage stats.
